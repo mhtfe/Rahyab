@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 212">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#e7f5ff"/><stop offset="1" stop-color="#f8fcff"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#ffe571"/><stop offset=".58" stop-color="#ffca22"/><stop offset="1" stop-color="#ffab09"/>
+    </linearGradient>
+    <pattern id="windows" width="12" height="13" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="5" height="6" rx="1" fill="#ffffff" opacity=".8"/>
+    </pattern>
+    <pattern id="checks" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0h5v5H0zM5 5h5v5H5z" fill="#1b2b3c"/>
+    </pattern>
+    <g id="tree">
+      <path d="M-17 0Q-26-12-10-37Q6-60 18-21C30 15-10 14-17 0" fill="#9ad7ae"/>
+      <path d="M0 19v-42M0 0l11-12m-11 0-7-8" stroke="#528a79" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="wheel" stroke="#1b2b3c" stroke-width="3">
+      <circle r="19" fill="#324457"/>
+      <circle r="12" fill="#eef5f8"/>
+      <circle r="5" fill="#92a8b7"/>
+    </g>
+  </defs>
+  <path d="M14 171Q7 121 54 89T137 36Q204-13 264 50Q326 93 326 171Z" fill="url(#sky)"/>
+  <path d="M43 69h55c2-9-8-15-16-12C80 40 56 39 54 57Q41 58 43 69M251 80h66c1-10-6-13-15-12-3-18-27-23-32-3-10-6-19 2-19 15" fill="white" stroke="#d7eaf6" stroke-width="2"/>
+  <path id="city" d="M37 173V98h32v22h9V76h31v16h22V66h35v57h56v-23h18V85h27v36h12v-19h27v71Z" fill="#d2e6f4"/>
+  <path d="M37 173V98h32v22h9V76h31v16h22V66h35v57h56v-23h18V85h27v36h12v-19h27v71Z" fill="url(#windows)"/>
+  <path d="M21 172h298" fill="none" stroke="#c6d9df" stroke-width="3" stroke-linecap="round"/>
+  <use href="#tree" transform="translate(40 154)"/>
+  <use href="#tree" transform="translate(298 151) scale(1.13)"/>
+  <path d="M73 109C32 32 173 6 189 52C199 81 254 109 268 73" fill="none" stroke="#526879" stroke-width="2.6" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <circle cx="73" cy="109" r="6" fill="#fff" stroke="#526879" stroke-width="3"/>
+  <g transform="translate(266 40) rotate(12)" stroke="#1b2b3c" stroke-width="3.5">
+    <path d="M0 34Q-24 10-24-3a24 24 0 0 1 48 0Q24 10 0 34Z" fill="#ffca29"/>
+    <circle cy="-3" r="9" fill="#fff"/>
+  </g>
+  <ellipse cx="166" cy="189" rx="132" ry="9" fill="#dae5eb"/>
+  <g stroke="#1b2b3c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M129 94l4-16q1-5 7-5h28q6 0 7 5l4 16" fill="#ffca29"/>
+    <text x="154" y="87" fill="#1b2b3c" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="900" text-anchor="middle">TAXI</text>
+    <path d="M52 167v-30q0-12 13-13l18-3 20-23q8-8 22-8h57q15 0 26 12l23 24 34 8q18 5 18 23v12q0 9-12 9H66q-14 0-14-11Z" fill="url(#paint)"/>
+    <path d="M59 137h215" stroke="#ffe985" stroke-width="4"/>
+    <path d="M100 121l15-18q3-4 9-4h22v24H101q-3 0-1-2ZM157 99h25q9 0 15 7l16 17h-56Z" fill="#98d7ef"/>
+    <path d="M125 103l-12 16m24-16-12 16m51-16-12 16m24-15-11 15" fill="none" stroke="#dff6ff" stroke-width="5"/>
+    <path d="M58 144h28v12H58Z" stroke="none" fill="#fa6657"/>
+    <path d="M54 141h8q7 0 7 8v3H54Z" fill="#ff7566" stroke-width="2.5"/>
+    <path d="M279 148h-14a6 6 0 0 0 0 12h18" fill="white" stroke-width="2.5"/>
+    <path d="M52 164h23v12H52q-5 0-5-6t5-6ZM258 165h25q6 0 6 6t-6 6h-25Z" fill="#f3f8fa"/>
+    <path d="M119 145h90v10h-90Z" fill="url(#checks)" stroke="none"/>
+    <path d="M151 128v39h55l5-12m-92 0 6 12h26" fill="none" stroke-width="1.8"/>
+    <path d="M163 134h9m-50 0h9"/>
+    <path d="M210 130h8q6 0 6-5t-6-5h-3q-5 0-5 5Z" fill="#ffca29" stroke-width="2.5"/>
+    <path d="M75 177a24 24 0 0 1 48 0m87 0a24 24 0 0 1 48 0" fill="#1b2b3c"/>
+    <use href="#wheel" x="99" y="175"/>
+    <use href="#wheel" x="234" y="175"/>
+  </g>
+</svg>
