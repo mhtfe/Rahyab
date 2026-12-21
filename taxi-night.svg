@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270">
+  <defs>
+    <linearGradient id="twilight" x2="0" y2="1">
+      <stop stop-color="#101c33"/>
+      <stop offset=".24" stop-color="#193565"/>
+      <stop offset=".58" stop-color="#3c6891"/>
+      <stop offset=".8" stop-color="#d88770"/>
+      <stop offset="1" stop-color="#edb169"/>
+    </linearGradient>
+    <linearGradient id="street" x2="0" y2="1">
+      <stop stop-color="#283d57"/><stop offset="1" stop-color="#101c33"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffeb87"/><stop offset=".28" stop-color="#ffcc22"/>
+      <stop offset=".65" stop-color="#ffc635"/><stop offset="1" stop-color="#e57f02"/>
+    </linearGradient>
+    <linearGradient id="window" x2=".28" y2="1">
+      <stop stop-color="#658fa9"/><stop offset=".62" stop-color="#2b4a69"/><stop offset="1" stop-color="#132844"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#ffec96" stop-opacity=".85"/><stop offset="1" stop-color="#ffce55" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fffdd5"/><stop offset=".2" stop-color="#ffdf73" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffd765" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#89c4ff" stop-opacity=".52"/><stop offset="1" stop-color="#57a1ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="warm" width="13" height="19" patternUnits="userSpaceOnUse">
+      <path d="M1 0h3v3H1zM7 6h3v3H7zM7 13h3v3H7z" fill="#ffd484"/>
+      <path d="M1 6h3v3H1zM1 13h3v3H1z" fill="#53739e"/>
+    </pattern>
+    <pattern id="cold" width="16" height="23" patternUnits="userSpaceOnUse">
+      <path d="M2 3h4v5H2zm7 0h4v5H9zM2 11h4v5H2z" fill="#78a8c7"/>
+      <path d="M9 11h4v5H9zM2 19h4v2H2z" fill="#fac178"/>
+    </pattern>
+    <pattern id="check" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#151d2b"/>
+    </pattern>
+    <path id="skyline" d="M0 179V110h19v10h7V91h22v28h8v15h9v-29h29v33h9V93h12v-8h8v8h9v29h10v-16h26v27h14v-19h23v26h18v-36h22v26h23v-14h26v30h10v-15h20v13h14v-24h14v-19h23v37h9v-23h22V88h19v27h15v64Z"/>
+    <path id="blocks" d="M0 194v-73h32v29h9v-18h22v-10h18v20h14v-16h23v24h19v-14h26v18h22v-15h32v16h36v-28h14v-16h12v-4h14v4h7v30h22v12h17v-17h24v-17h29v26h6v-8h26v-10h16v67Z"/>
+    <g id="tree">
+      <path d="M-1 0v-37h2V0" fill="#0b172a"/>
+      <path d="M0-57Q22-32 12-15 2-3-12-15-21-32 0-57" fill="#0d3641"/>
+      <path d="M0-57Q-3-40 5-23L3-11Q-16-9-15-28q1-12 15-29" fill="#14535a"/>
+      <path d="M0-3v-33M0-19l7-9m-7 3-6-9" stroke="#0a2133" stroke-width="2"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0v-71q0-12 12-12h9" fill="none" stroke="#0e1a31" stroke-width="4"/>
+      <rect x="14" y="-86" width="19" height="5" rx="2" fill="#101c33"/>
+      <circle cx="23" cy="-78" r="31" fill="url(#light)" opacity=".74"/>
+      <path d="M17-81h12l22 80h-62Z" fill="#ffe998" opacity=".07"/>
+      <path d="M18-81h11" stroke="#ffedac" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="wheel">
+      <circle r="23" fill="#0b1321" stroke="#040d18" stroke-width="3"/>
+      <circle r="17" fill="#2b3950" stroke="#4b5565" stroke-width="1.5"/>
+      <circle r="13" fill="#b9c9d5"/>
+      <circle r="10" fill="#475871" stroke="#152336" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle r="5" fill="#cddbe0"/>
+      <path d="M-12 2A12 12 0 0 1 11-5" fill="none" stroke="#fefbda" stroke-width="2"/>
+    </g>
+    <path id="star" d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#eaf9ff"/>
+  </defs>
+  <rect width="440" height="190" fill="url(#twilight)"/>
+  <circle cx="119" cy="58" r="56" fill="url(#halo)"/>
+  <path d="M126 35a22 22 0 1 0 13 32 19 19 0 0 1-13-32" fill="#fff3c9"/>
+  <use href="#star" x="48" y="52"/><use href="#star" x="177" y="28"/>
+  <use href="#star" x="278" y="61"/><use href="#star" x="391" y="54"/>
+  <path d="M14 43h.1m23 35h.1m23-47h.1m31 24h.1m40-40h.1m20 45h.1m28 12h.1m28-31h.1m-21 17h.1m59-24h.1m24 13h.1m-17 32h.1m43-52h.1m16 27h.1m45-18h.1m12 50h.1m33-45h.1m30 18h.1" stroke="#d7efff" stroke-linecap="round" stroke-width="2"/>
+  <path d="M0 111 51 84 78 96 128 74 157 93 213 57 253 88 277 80 350 108 404 77 440 98V157H0" fill="#345179"/>
+  <path d="m161 92 52-35 40 31-29-15 3 6-14-10-12 12 5-12-19 15 3-6ZM102 87l26-13 12 9-12-3-9 5 1-4Z" fill="#7e9fc0"/>
+  <path d="M0 140 98 99 161 123 206 91 257 118 283 102 332 127 399 96 440 111V184H0" fill="#244465"/>
+  <use href="#skyline" fill="#233959"/>
+  <use href="#skyline" fill="url(#warm)" opacity=".52"/>
+  <!-- The observation deck and spire of Milad Tower. -->
+  <g transform="translate(330 0)">
+    <path d="M-11 159-4 82H4L11 159Z" fill="#20354e"/>
+    <path d="M-3 82-6 153H0V82" fill="#819fc1"/>
+    <path d="M-1 70V24H1V70M-3 69V48H3V69" fill="#1e2b46"/>
+    <path d="M0 47V27" stroke="#b9d1e4"/>
+    <circle cy="24" r="2" fill="#ff7966"/>
+    <path d="M-6 90-15 74-11 68-5 65-3 58H3L5 65 11 68 15 74 6 90Z" fill="#142742"/>
+    <path d="M-13 76H13M-10 70H10M-8 83H8" stroke="#ffc568" stroke-width="2"/>
+    <path d="M-5 64H5M-10 79H10" stroke="#739fca" stroke-width="2"/>
+  </g>
+  <use href="#blocks" fill="#13243f"/>
+  <use href="#blocks" fill="url(#cold)" opacity=".68"/>
+  <path d="M0 175H440V205H0" fill="#0d1b32"/>
+  <use href="#tree" x="12" y="195"/><use href="#tree" x="62" y="201"/>
+  <use href="#tree" x="383" y="194"/><use href="#tree" x="423" y="195"/>
+  <use href="#lamp" x="36" y="200"/><use href="#lamp" transform="translate(402 200) scale(-1 1)"/>
+  <path d="M0 194H440" stroke="#516c82" stroke-width="3"/>
+  <rect y="197" width="440" height="73" fill="url(#street)"/>
+  <path d="M0 226H440" stroke="#dcd5ac" stroke-width="3" stroke-dasharray="32 23" opacity=".45"/>
+  <ellipse cx="221" cy="239" rx="165" ry="12" fill="#091529" opacity=".8"/>
+  <path d="M365 195 440 172v62l-75-24Z" fill="url(#beam)" opacity=".65"/>
+  <g stroke="#0d192d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M178 138 182 121Q183 117 189 117H220Q225 117 226 122L230 138" fill="#ffcd27"/>
+    <text x="204" y="131" fill="#182438" stroke="none" font-family="Arial,sans-serif" font-weight="900" font-size="15" text-anchor="middle">TAXI</text>
+    <path d="M66 207 67 179 110 171 142 142Q149 135 162 135H234Q247 135 254 143L288 173 345 180Q364 182 367 195L370 219Q370 226 359 226H79Q65 226 65 215Z" fill="url(#gold)"/>
+    <path d="M77 181 121 175 289 176 343 183" fill="none" stroke="#fff4b7" stroke-width="3"/>
+    <path d="M124 170 150 146Q153 143 163 143H194V170ZM205 143H233Q242 143 248 149L272 170H205Z" fill="url(#window)"/>
+    <path d="M162 147 146 166M169 147 153 166M226 147 212 166" stroke="#aac9d9" stroke-width="4" opacity=".55"/>
+    <path d="M64 186H78Q83 186 83 192V202H65" fill="#ff6456"/>
+    <path d="M70 213H355" stroke="#713e0e" stroke-width="2"/>
+    <path d="M71 211h279" stroke="#ffe081" stroke-width="1.5"/>
+    <path d="M148 191h135v12H148Z" fill="url(#check)" stroke="none"/>
+    <path d="M196 175v42M144 203l11 14H273l7-14v-27" fill="none" stroke="#915718" stroke-width="1.6"/>
+    <path d="M160 182h11m40 0h11m36-8h15" stroke-width="3.7"/>
+    <rect x="265" y="163" width="16" height="11" rx="5" fill="#ffd139"/>
+    <path d="M64 213H101V225H63Q59 225 59 220T64 213ZM336 214H370Q375 214 375 220T370 226H336Z" fill="#b5c2c9"/>
+    <path d="M90 225a30 30 0 0 1 60 0M281 225a30 30 0 0 1 60 0" fill="#0e1a2e"/>
+    <path d="M368 193H351Q345 193 345 199T351 206H369Z" fill="#fff6c1"/>
+  </g>
+  <use href="#wheel" x="120" y="219"/><use href="#wheel" x="311" y="219"/>
+  <circle cx="366" cy="198" r="27" fill="url(#light)" opacity=".69"/>
+  <path d="M32 248h56m260-2h49" stroke="#fba938" stroke-width="2" opacity=".28" stroke-linecap="round"/>
+</svg>
