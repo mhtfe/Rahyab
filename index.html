@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c33">
+  <meta name="description" content="مسیرهای یک‌طرفهٔ شهر را روی نقشه ببین و با انتخاب مبدأ و مقصد، سریع‌ترین راه را پیدا کن.">
+  <title>راه‌یاب | سریع‌ترین مسیر شهر</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="graph-data.js"></script>
+  <script defer src="routing.js"></script>
+  <script defer src="city.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="currentColor"/>
+      <circle cx="12" cy="10" r="3" fill="white" stroke="none"/>
+    </symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.1 7"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.4Q12 12 12 13.5m0 3h.01"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24">
+      <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/>
+      <path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/>
+    </symbol>
+  </svg>
+  <main>
+    <aside class="panel" aria-label="برنامه‌ریزی مسیر">
+      <header>
+        <img src="logo.svg" alt="" width="45" height="45">
+        <h1>راه‌یاب</h1>
+        <button id="theme" type="button" aria-label="نمای روز" title="نمای روز"><svg><use href="#sun"/></svg></button>
+        <button id="guide" type="button"><svg><use href="#help"/></svg>راهنما</button>
+      </header>
+      <div class="planner">
+        <h2>سریع‌ترین مسیر</h2>
+        <div class="fields">
+          <label>
+            <span class="dot origin"></span>
+            <select id="start" aria-label="مبدأ"><option value="">انتخاب مبدأ</option></select>
+            <svg><use href="#down"/></svg>
+          </label>
+          <label>
+            <svg class="destination"><use href="#pin"/></svg>
+            <select id="end" aria-label="مقصد"><option value="">انتخاب مقصد</option></select>
+            <svg><use href="#down"/></svg>
+          </label>
+          <button type="button" id="reverse" title="جابه‌جایی مبدأ و مقصد" aria-label="جابه‌جایی مبدأ و مقصد">
+            <svg><use href="#swap"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="status" aria-live="polite" aria-atomic="true">
+        <section id="prompt">
+          <div class="illustration"><img id="taxi" src="taxi-night.svg" alt=""></div>
+          <div class="message">
+            <h3></h3>
+            <p></p>
+          </div>
+        </section>
+        <section id="result" hidden>
+          <div class="summary">
+            <svg><use href="#clock"/></svg>
+            <strong id="duration"></strong>
+            <span id="hops"></span>
+          </div>
+          <h3>ایستگاه‌ها <span>زمان از مبدأ</span></h3>
+          <ol id="stops"></ol>
+        </section>
+      </div>
+      <footer>
+        <button id="sample" type="button" title="نمایش مسیر نمونه از مدرسه تا کتابخانه" aria-label="نمایش مسیر نمونه از مدرسه تا کتابخانه"><svg><use href="#route"/></svg><span><span class="action">نمایش </span>مسیر نمونه</span></button>
+        <button id="clear" type="button" aria-label="پاک کردن مسیر" title="پاک کردن مسیر" hidden><svg><use href="#reset"/></svg><span>پاک کردن مسیر</span></button>
+      </footer>
+    </aside>
+    <section class="map" aria-label="نقشهٔ شهر">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" dir="ltr" viewBox="0 0 960 600" role="group" aria-label="۲۰ مکان و ۳۱ خیابان یک‌طرفه">
+        <g id="scenery" aria-hidden="true"></g>
+        <g id="roads" aria-hidden="true"></g>
+        <g id="places"></g>
+      </svg>
+      <div class="compass" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path fill="#ff665b" d="M20 2 28 24 20 20 12 24Z"/><path fill="currentColor" d="M20 38 28 24 20 20 12 24Z"/></svg>
+      </div>
+      <div class="controls">
+        <button id="zoom-in" type="button" aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی">+</button>
+        <button id="zoom-out" type="button" aria-label="کوچک‌نمایی" title="کوچک‌نمایی">−</button>
+        <button id="fit-map" type="button" aria-label="نمای کامل نقشه" title="نمای کامل نقشه"><svg><use href="#fit"/></svg></button>
+      </div>
+      <div class="legend">
+        <span><i class="dot origin"></i>مبدأ</span>
+        <span><svg class="destination"><use href="#pin"/></svg>مقصد</span>
+        <span><i class="arrow"></i>جهت حرکت</span>
+        <span><b>۵</b>زمان (دقیقه)</span>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="guide-title">
+    <h2 id="guide-title">راهنمای راه‌یاب</h2>
+    <p>روی مبدأ و بعد روی مقصد بزن یا آن‌ها را از فهرست‌ها انتخاب کن. با دکمهٔ ⇅ می‌توانی مسیر برگشت را بررسی کنی.</p>
+    <p>هر فلش یک خیابان یک‌طرفه است. عدد روی آن زمان عبور به دقیقه است. مسیر زرد کمترین مجموع زمان را دارد.</p>
+    <p>برای جابه‌جایی، نقشه را بکش. با دکمه‌های + و − یا چرخ ماوس بزرگ‌نمایی را تغییر بده. دکمهٔ قاب، کل نقشه را نشان می‌دهد.</p>
+    <p>پس از مشاهدهٔ نتیجه، روی مکان دیگری بزن تا مبدأ بعدی انتخاب شود.</p>
+    <p>در گوشی، برای دیدن ادامهٔ مسیر می‌توانی ردیف ایستگاه‌ها را به چپ و راست بکشی.</p>
+    <form method="dialog"><button>متوجه شدم</button></form>
+  </dialog>
+</body>
+</html>
